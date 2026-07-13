@@ -1,0 +1,7 @@
+split:
+  val_frac: 0.15
+  test_frac: 0.15
+sampling:
+  negative_ratio: 4
+filter:
+  min_interactions: 5

@@ -1,0 +1,45 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python scripts/preprocess.py
+    deps:
+    - path: data/events.csv
+      hash: md5
+      md5: fddaf7c1c6a9df23a726500a08ffdd7e
+      size: 94237913
+    - path: scripts/preprocess.py
+      hash: md5
+      md5: 1229e752e34300f3506a309d94f9b1eb
+      size: 922
+    params:
+      params.yaml:
+        filter.min_interactions: 5
+        split.test_frac: 0.15
+        split.val_frac: 0.15
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: ec83f8a5801577eac91f2d19238fc0bd.dir
+      size: 8711556
+      nfiles: 3
+  feature_eng:
+    cmd: python scripts/feature_eng.py
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: ec83f8a5801577eac91f2d19238fc0bd.dir
+      size: 8711556
+      nfiles: 3
+    - path: scripts/feature_eng.py
+      hash: md5
+      md5: d1d6dc35a255b1ce3ee8cbcffb9973c2
+      size: 1304
+    params:
+      params.yaml:
+        sampling.negative_ratio: 4
+    outs:
+    - path: data/features
+      hash: md5
+      md5: cd190fcff47d4cc8d952d1426eeae81d.dir
+      size: 7286510
+      nfiles: 2

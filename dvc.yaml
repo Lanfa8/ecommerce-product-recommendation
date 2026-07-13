@@ -1,0 +1,21 @@
+stages:
+  preprocess:
+    cmd: python scripts/preprocess.py
+    deps:
+      - scripts/preprocess.py
+      - data/events.csv
+    params:
+      - filter.min_interactions
+      - split.val_frac
+      - split.test_frac
+    outs:
+      - data/processed
+  feature_eng:
+    cmd: python scripts/feature_eng.py
+    deps:
+      - scripts/feature_eng.py
+      - data/processed
+    params:
+      - sampling.negative_ratio
+    outs:
+      - data/features
