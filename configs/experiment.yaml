@@ -1,0 +1,7 @@
+model: ncf
+embedding_dim: 32
+hidden: [64, 32]
+lr: 0.001
+patience: 3
+max_epochs: 20
+k: 10

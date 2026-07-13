@@ -19,3 +19,21 @@ stages:
       - sampling.negative_ratio
     outs:
       - data/features
+  train:
+    cmd: python scripts/train.py
+    deps:
+      - scripts/train.py
+      - data/features
+      - configs/experiment.yaml
+    outs:
+      - models/ncf.pt
+  evaluate:
+    cmd: python scripts/evaluate.py
+    deps:
+      - scripts/evaluate.py
+      - models/ncf.pt
+      - data/processed/test.parquet
+      - configs/experiment.yaml
+    metrics:
+      - metrics.json:
+          cache: false

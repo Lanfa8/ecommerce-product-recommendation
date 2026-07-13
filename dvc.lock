@@ -43,3 +43,48 @@ stages:
       md5: cd190fcff47d4cc8d952d1426eeae81d.dir
       size: 7286510
       nfiles: 2
+  train:
+    cmd: python scripts/train.py
+    deps:
+    - path: configs/experiment.yaml
+      hash: md5
+      md5: deb7400ea08ba0d375ca2f1d76cb194d
+      size: 89
+    - path: data/features
+      hash: md5
+      md5: cd190fcff47d4cc8d952d1426eeae81d.dir
+      size: 7286510
+      nfiles: 2
+    - path: scripts/train.py
+      hash: md5
+      md5: eeb97e94e879625e849b27ba8fc4eecc
+      size: 1321
+    outs:
+    - path: models/ncf.pt
+      hash: md5
+      md5: 612c5c3ce3b07868b165bd615f500b67
+      size: 15027733
+  evaluate:
+    cmd: python scripts/evaluate.py
+    deps:
+    - path: configs/experiment.yaml
+      hash: md5
+      md5: deb7400ea08ba0d375ca2f1d76cb194d
+      size: 89
+    - path: data/processed/test.parquet
+      hash: md5
+      md5: 8f53f699bf747ef72068da815131f5c5
+      size: 1467925
+    - path: models/ncf.pt
+      hash: md5
+      md5: 612c5c3ce3b07868b165bd615f500b67
+      size: 15027733
+    - path: scripts/evaluate.py
+      hash: md5
+      md5: acfb91e1bf59fb8f90f1235a6c380577
+      size: 2050
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: fe970a879c4c5228127ac82f3944fca6
+      size: 106
