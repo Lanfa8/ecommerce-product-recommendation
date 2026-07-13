@@ -1,0 +1,21 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# scratch / private
+/tmp
+/docs
+/.superpowers
+
+# raw data
+/data/*.csv
+/data/*.xml
+
+# models / mlflow / dvc cache
+/models/*.pt
+/mlruns/
+/mlflow.db
+/mlflow/
+.dvc/cache
