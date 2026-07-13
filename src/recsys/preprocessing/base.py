@@ -9,11 +9,4 @@ class Preprocessor(ABC):
 
     @abstractmethod
     def fit_transform(self, df: pd.DataFrame) -> pd.DataFrame:
-        """Fit on and transform the given frame.
-
-        Args:
-            df: Input DataFrame to fit and transform.
-
-        Returns:
-            Transformed DataFrame.
-        """
+        """Fit on and transform the given frame."""

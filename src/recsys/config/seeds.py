@@ -6,11 +6,7 @@ import torch
 
 
 def set_seeds(seed: int) -> None:
-    """Seed random, numpy and torch for reproducibility.
-
-    Args:
-        seed: Seed value applied to all RNGs.
-    """
+    """Seed random, numpy and torch for reproducibility."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)

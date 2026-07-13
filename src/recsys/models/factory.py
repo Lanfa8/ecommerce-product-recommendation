@@ -18,18 +18,7 @@ class ModelFactory:
 
     @staticmethod
     def create(name: str, **kwargs: Any) -> BaseRecommender:
-        """Instantiate a recommender by registered name.
-
-        Args:
-            name: One of ``ncf``, ``popularity``, ``itemcf``, ``logreg``.
-            **kwargs: Forwarded to the recommender constructor.
-
-        Returns:
-            A new recommender instance.
-
-        Raises:
-            ValueError: If ``name`` is not registered.
-        """
+        """Instantiate a recommender by registered name."""
         if name not in _REGISTRY:
             raise ValueError(f"unknown model: {name}")
         return _REGISTRY[name](**kwargs)

@@ -20,13 +20,11 @@ class _Dummy(BaseRecommender):
 
 
 def test_fit_runs_until_should_stop():
-    """Test that fit runs epochs until should_stop returns True."""
     model = _Dummy(max_epochs=100)
     model.fit(train=[], val=[])
     assert model.epochs_run == 3
 
 
 def test_recommend_returns_k_items():
-    """Test that recommend returns exactly k items."""
     model = _Dummy(max_epochs=1)
     assert model.recommend(1, k=5) == [0, 1, 2, 3, 4]

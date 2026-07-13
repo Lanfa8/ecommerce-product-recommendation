@@ -7,23 +7,11 @@ class BaseRecommender(ABC):
     """Template Method base: subclasses fill the training steps."""
 
     def __init__(self, max_epochs: int = 20) -> None:
-        """Store the epoch budget.
-
-        Args:
-            max_epochs: Hard cap on training epochs.
-        """
+        """Store the epoch budget."""
         self.max_epochs = max_epochs
 
     def fit(self, train: Any, val: Any) -> "BaseRecommender":
-        """Run the fixed training skeleton and return self.
-
-        Args:
-            train: Training data structure.
-            val: Validation data structure.
-
-        Returns:
-            The fitted recommender.
-        """
+        """Run the fixed training skeleton and return self."""
         self._setup()
         for _ in range(self.max_epochs):
             self._train_epoch(train)
